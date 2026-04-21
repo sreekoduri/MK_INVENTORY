@@ -1,0 +1,185 @@
+# 📦 Inventory Management Database Design
+
+## 📅 Date
+
+April 21, 2026
+
+---
+
+## 🚀 Overview
+
+Today’s work focused on designing a **structured and scalable inventory database system** for a POS/Inventory application.
+
+The main goal was to create a **well-normalized schema** with proper constraints, relationships, and production-ready SQL.
+
+---
+
+## 🧩 Tables Designed
+
+### 1. 🛒 Products Table
+
+Stores master product details.
+
+**Fields:**
+
+* `id` – Primary Key (Auto-generated)
+* `product_code` – Unique product identifier
+* `product_name` – Product name
+* `description` – Product details
+* `sku_id` – SKU identifier (unique)
+* `hsn_code` – Tax classification
+* `bar_code` – Barcode (unique)
+* `category_id` – Category reference
+* `sup_id` – Supplier reference
+* `warehouse_id` – Default warehouse
+* `fin_json` – Financial/price data (JSON)
+* `count_in_stock` – Total stock
+* `business_entity_type` – Type (Retail/Wholesale/etc.)
+* `created_at`, `updated_at` – Timestamps
+
+---
+
+### 2. 🏬 Inventory Table
+
+Stores stock per warehouse.
+
+**Fields:**
+
+* `id` – Primary Key
+* `product_id` – FK → Products
+* `warehouse_id` – FK → Warehouses
+* `available_stock` – Current stock
+* `qty_received` – Total received
+* `created_at`, `updated_at`
+
+---
+
+### 3. 🏭 Supporting Tables (Planned/Referenced)
+
+* `categories`
+* `suppliers`
+* `warehouses`
+
+---
+
+## 🔗 Relationships
+
+* One **Category → Many Products**
+* One **Supplier → Many Products**
+* One **Product → Many Inventory records**
+* One **Warehouse → Many Inventory records**
+
+---
+
+## 🛠️ Key Features Implemented
+
+### ✅ Primary Keys
+
+* Used `BIGINT GENERATED ALWAYS AS IDENTITY` instead of UUID
+
+### ✅ Constraints
+
+* `NOT NULL` for required fields
+* `UNIQUE` for:
+
+  * `product_code`
+  * `sku_id`
+  * `bar_code`
+* `CHECK` constraints:
+
+  * `count_in_stock >= 0`
+  * `available_stock >= 0`
+  * `qty_received >= 0`
+
+### ✅ Default Values
+
+* `count_in_stock = 0`
+* `created_at = CURRENT_TIMESTAMP`
+* `updated_at = CURRENT_TIMESTAMP`
+
+---
+
+## 📐 Design Decisions
+
+### 🔹 Why not store everything in products?
+
+* Stock varies by warehouse → moved to `inventory`
+* Batch/expiry varies → planned for `product_batches`
+
+### 🔹 Why use JSON (`fin_json`)?
+
+* Flexible storage for:
+
+  * price
+  * discount
+  * variants
+
+---
+
+## 📊 ER Design Summary
+
+```
+CATEGORIES (1) → (M) PRODUCTS
+SUPPLIERS  (1) → (M) PRODUCTS
+PRODUCTS   (1) → (M) INVENTORY
+WAREHOUSES (1) → (M) INVENTORY
+```
+
+---
+
+## ⚙️ Sample SQL (Products Table)
+
+```sql
+CREATE TABLE products (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    product_code VARCHAR(50) NOT NULL UNIQUE,
+    product_name VARCHAR(255) NOT NULL,
+    description TEXT,
+    sku_id VARCHAR(100) UNIQUE,
+    hsn_code VARCHAR(20),
+    bar_code VARCHAR(100) UNIQUE,
+    category_id BIGINT NOT NULL,
+    sup_id BIGINT,
+    warehouse_id BIGINT NOT NULL,
+    fin_json JSONB NOT NULL DEFAULT '[]'::jsonb,
+    count_in_stock INTEGER NOT NULL DEFAULT 0,
+    business_entity_type VARCHAR(100),
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CHECK (count_in_stock >= 0)
+);
+```
+
+---
+
+## 🧠 Learnings
+
+* Proper use of **constraints improves data integrity**
+* Avoid storing **warehouse/batch data inside products**
+* Use **normalized design for scalability**
+* `IDENTITY` columns are better than `SERIAL`
+
+---
+
+## 🔜 Next Steps
+
+* Add `product_batches` table (batch-wise tracking)
+* Implement:
+
+  * supplier orders
+  * dispatch → received flow
+* Connect database with backend (Node.js / Express)
+* Integrate with React POS frontend
+
+---
+
+## ✅ Status
+
+✔ Database schema designed
+✔ Products table created
+✔ Inventory structure finalized
+✔ Constraints applied
+
+---
+
+**End of today’s work 🎯**

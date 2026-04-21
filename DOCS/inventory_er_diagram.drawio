@@ -1,0 +1,51 @@
+<mxfile host="app.diagrams.net" modified="2026-04-21T12:00:00.000Z" agent="OpenAI" version="24.7.17">
+  <diagram id="inventory-er" name="Inventory ER Diagram">
+    <mxGraphModel dx="1280" dy="720" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="categories" value="&lt;b&gt;CATEGORIES&lt;/b&gt;&lt;hr/&gt;category_id (PK)&lt;br/&gt;category_name" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="60" y="80" width="250" height="110" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="suppliers" value="&lt;b&gt;SUPPLIERS&lt;/b&gt;&lt;hr/&gt;sup_id (PK)&lt;br/&gt;supplier_name" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="60" y="250" width="250" height="110" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="warehouses" value="&lt;b&gt;WAREHOUSES&lt;/b&gt;&lt;hr/&gt;warehouse_id (PK)&lt;br/&gt;warehouse_name" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="130" width="270" height="110" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="products" value="&lt;b&gt;PRODUCTS&lt;/b&gt;&lt;hr/&gt;id (PK)&lt;br/&gt;product_code (UQ, NOT NULL)&lt;br/&gt;product_name (NOT NULL)&lt;br/&gt;description&lt;br/&gt;sku_id (UQ)&lt;br/&gt;hsn_code&lt;br/&gt;bar_code (UQ)&lt;br/&gt;category_id (FK, NOT NULL)&lt;br/&gt;sup_id (FK)&lt;br/&gt;warehouse_id (FK, NOT NULL)&lt;br/&gt;fin_json (NOT NULL)&lt;br/&gt;count_in_stock (NOT NULL)&lt;br/&gt;business_entity_type&lt;br/&gt;created_at (NOT NULL)&lt;br/&gt;updated_at (NOT NULL)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="370" y="80" width="420" height="320" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="inventory" value="&lt;b&gt;INVENTORY&lt;/b&gt;&lt;hr/&gt;id (PK)&lt;br/&gt;product_id (FK, NOT NULL)&lt;br/&gt;warehouse_id (FK, NOT NULL)&lt;br/&gt;available_stock (NOT NULL)&lt;br/&gt;qty_received (NOT NULL)&lt;br/&gt;created_at (NOT NULL)&lt;br/&gt;updated_at (NOT NULL)&lt;br/&gt;&lt;br/&gt;UQ(product_id, warehouse_id)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="460" y="500" width="340" height="220" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e1" value="1 : M" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;" edge="1" parent="1" source="categories" target="products">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e2" value="1 : M" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;" edge="1" parent="1" source="suppliers" target="products">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e3" value="1 : M" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;" edge="1" parent="1" source="warehouses" target="products">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e4" value="1 : M" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;" edge="1" parent="1" source="products" target="inventory">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e5" value="1 : M" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;" edge="1" parent="1" source="warehouses" target="inventory">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
